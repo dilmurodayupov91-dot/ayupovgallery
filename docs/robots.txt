@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dilmurodayupov91-dot.github.io/ayupovgallery/sitemap.xml
