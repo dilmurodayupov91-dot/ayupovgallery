@@ -254,3 +254,49 @@ export const FAMILIES = [
   ['amber', ['Amber va shirin', 'Амбровые и сладкие', 'Amber and sweet'], ['Vanil, amber, ziravor. Qish va kechqurun uchun.', 'Ваниль, амбра, специи. Для зимы и вечера.', 'Vanilla, amber, spice. For winter evenings.']],
   ['floral', ['Gulli', 'Цветочные', 'Floral'], ['Atirgul, yasmin, pion. Yumshoq va nafis.', 'Роза, жасмин, пион. Мягкие и нежные.', 'Rose, jasmine, peony. Soft and delicate.']],
 ];
+// (22.12, 2-versiya) Sayt faqat do'kon haqida. FAQ javoblari katalog, Instagram bio va egasi aytgan ma'lumotdan; to'lov va qaytarish hali so'ralmagan.
+export const NAV2 = [
+  ['dokon', ['Buyurtma va yetkazish', 'Заказ и доставка', 'Order and delivery']],
+  ['savollar', ['Savollar', 'Вопросы', 'FAQ']],
+  ['aloqa', ['Aloqa', 'Контакты', 'Contact']],
+];
+export const BRANDS = ['Creed', 'Parfums de Marly', 'Xerjoff', 'Tom Ford', 'Roja Dove', 'Boadicea the Victorious', 'Dior', 'Chanel', 'Yves Saint Laurent', 'Giorgio Armani', 'Cartier', 'Montblanc', 'Versace', 'Hugo Boss', 'Lacoste', 'Mind Games', 'D’Otto'];
+export const H3 = {
+  intro: ['O‘tkazib yuborish', 'Пропустить', 'Skip'],
+  h1: ['Original parfumlar raspivi', 'Оригинальная парфюмерия на распив', 'Original perfume, decanted'],
+  lead: ['Original flakondan 2, 5 yoki 10 ml quyib beramiz. Toshkent va viloyatlarga yetkazamiz.', 'Наливаем из оригинального флакона 2, 5 или 10 мл. Доставляем по Ташкенту и областям.', 'We decant 2, 5 or 10 ml from the original bottle and deliver across Tashkent and the regions.'],
+  brands: ['Katalogdagi brendlar', 'Бренды в каталоге', 'Brands in the catalogue'],
+  brandsNote: ['Narx va mavjudlik katalogda har kuni yangilanadi.', 'Цены и наличие в каталоге обновляются каждый день.', 'Prices and stock are kept current in the catalogue.'],
+  how: ['Qanday buyurtma beriladi', 'Как заказать', 'How to order'],
+  sizes: ['Hajmni tanlang', 'Выберите объём', 'Choose a size'],
+  deliv: ['Yetkazish', 'Доставка', 'Delivery'],
+  delivRows: [
+    [['Toshkent va viloyatlar', 'Ташкент и области', 'Tashkent and the regions'], ['1 kun', '1 день', '1 day']],
+    [['Xorazm va Qoraqalpog‘iston', 'Хорезм и Каракалпакстан', 'Khorezm and Karakalpakstan'], ['3 ish kuni', '3 рабочих дня', '3 working days']],
+  ],
+  faq: ['Ko‘p beriladigan savollar', 'Частые вопросы', 'Frequently asked questions'],
+  faqAll: ['Barcha savollar', 'Все вопросы', 'All questions'],
+  search: ['Savolni qidiring', 'Найти вопрос', 'Search the questions'],
+  none: ['Bunday savol topilmadi. Telegramda yozing, javob beramiz.', 'Такого вопроса нет. Напишите в Telegram, ответим.', 'No question matches. Message us on Telegram.'],
+  ask: ['Javob topmadingizmi?', 'Не нашли ответ?', 'Didn’t find your answer?'],
+  askText: ['Savolingizni Telegramda yozing. Parfum nomini yoki sizga yoqadigan hidni ham ayting.', 'Напишите вопрос в Telegram. Укажите название аромата или какие запахи вам нравятся.', 'Send your question on Telegram, with the perfume’s name or the scents you like.'],
+  shopTitle: ['Do‘konimiz', 'Наш магазин', 'Our shop'],
+  shopText: ['2019-yildan beri Toshkentda. Instagram’da 395 ming kishi kuzatib boradi.', 'С 2019 года в Ташкенте. В Instagram нас читают 395 тысяч человек.', 'In Tashkent since 2019, followed by 395,000 people on Instagram.'],
+};
+export const FAQ = [
+  ['buyurtma', ['Buyurtma', 'Заказ', 'Ordering'], [
+    [['Raspiv nima?', 'Что такое распив?', 'What is a decant?'], ['Original parfum flakonidan kichik idishga 2, 5 yoki 10 ml quyib beriladi. Shunda qimmat parfumni butun flakon olmasdan sinab ko‘rasiz.', 'Это когда из оригинального флакона наливают 2, 5 или 10 мл в маленький флакон. Так можно попробовать дорогой аромат, не покупая целую бутылку.', 'We pour 2, 5 or 10 ml from the original bottle into a small vial, so you can wear an expensive perfume without buying the full bottle.']],
+    [['Qanday buyurtma beraman?', 'Как сделать заказ?', 'How do I order?'], ['Katalogda parfumni toping, hajmini tanlab savatchaga qo‘shing va buyurtmani yuboring. Mavjudlik va yetkazish tafsilotlari Telegramda kelishiladi.', 'Найдите аромат в каталоге, выберите объём, добавьте в корзину и отправьте заказ. Наличие и доставку согласуем в Telegram.', 'Find the perfume in the catalogue, pick a size, add it to the basket and send the order. We confirm stock and delivery on Telegram.']],
+    [['Qaysi hajmni olay?', 'Какой объём выбрать?', 'Which size should I take?'], ['2 ml sinab ko‘rish uchun, 5 ml kundalik ishlatish uchun, 10 ml sevimli parfumingiz uchun. Ikkilansangiz, avval 2 ml oling.', '2 мл, чтобы попробовать, 5 мл на каждый день, 10 мл для любимого аромата. Если сомневаетесь, начните с 2 мл.', '2 ml to try it, 5 ml for daily wear, 10 ml for a favourite. If unsure, start with 2 ml.']],
+    [['Katalogda “Hozircha tugagan” deb turibdi. Nima qilay?', 'В каталоге написано «Hozircha tugagan». Что делать?', 'The catalogue says “Hozircha tugagan”. What now?'], ['Bu parfum hozir yo‘q degani. Qachon kelishini bilish uchun Telegramda yozing.', 'Значит, аромата сейчас нет. Чтобы узнать, когда он появится, напишите в Telegram.', 'It means the perfume is out of stock. Message us on Telegram to ask when it’s back.']],
+  ]],
+  ['narx', ['Narx va mahsulot', 'Цены и товар', 'Prices and products'], [
+    [['Narxlarni qayerdan ko‘raman?', 'Где посмотреть цены?', 'Where can I see prices?'], ['Har bir parfumning narxi onlayn katalogda ko‘rsatilgan. Aksiya va chegirmalar Telegram kanalimizda e’lon qilinadi.', 'Цена каждого аромата указана в онлайн-каталоге. Акции и скидки публикуем в Telegram-канале.', 'Every perfume’s price is in the online catalogue. Offers and discounts are posted on our Telegram channel.']],
+    [['Parfumlar originalmi?', 'Ароматы оригинальные?', 'Are the perfumes original?'], ['Ha. Parfumlar Yevropa va AQShdan keladi, raspiv original flakondan quyiladi.', 'Да. Ароматы приходят из Европы и США, распив наливаем из оригинального флакона.', 'Yes. Perfumes come from Europe and the US, and every decant is poured from the original bottle.']],
+    [['Ayollar parfumlari bormi?', 'Есть женские ароматы?', 'Do you have women’s perfume?'], ['Bor. Ayollar parfumlari va kosmetikasi Ayupov Cosmetics bo‘limida, xuddi shu katalogda. Tepadagi tugma bilan almashasiz.', 'Есть. Женские ароматы и косметика в разделе Ayupov Cosmetics того же каталога, переключение кнопкой вверху.', 'Yes. Women’s perfume and cosmetics are in the Ayupov Cosmetics section of the same catalogue; switch with the button at the top.']],
+  ]],
+  ['yetkazish', ['Yetkazish', 'Доставка', 'Delivery'], [
+    [['Yetkazish qancha vaqt oladi?', 'Сколько идёт доставка?', 'How long does delivery take?'], ['Toshkent va viloyatlarga 1 kun, Xorazm va Qoraqalpog‘istonga 3 ish kuni.', 'По Ташкенту и областям 1 день, в Хорезм и Каракалпакстан 3 рабочих дня.', 'One day to Tashkent and the regions, three working days to Khorezm and Karakalpakstan.']],
+    [['Yetkazish narxi qancha?', 'Сколько стоит доставка?', 'How much is delivery?'], ['Manzilga qarab alohida kelishiladi. Buyurtmadan keyin Telegramda aytamiz.', 'Зависит от адреса и согласуется отдельно. Скажем в Telegram после заказа.', 'It depends on the address and is agreed separately; we tell you on Telegram after the order.']],
+  ]],
+];
