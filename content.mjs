@@ -236,3 +236,21 @@ export const PRIVACY = {
   ],
 };
 export const NOTFOUND = { title: ['Bunday sahifa yo‘q', 'Такой страницы нет', 'This page does not exist'], lead: ['Havola eskirgan yoki manzilda xato bor.', 'Ссылка устарела, или в адресе ошибка.', 'The link is old, or the address has a mistake.'] };
+
+// (22.12) yangi dizayn: hid oilalari va bosh sahifa matnlari
+export const HOME2 = {
+  eyebrow: ['Toshkent · 2019-yildan', 'Ташкент · с 2019 года', 'Tashkent · since 2019'],
+  h1: ['Original parfumlar uyi', 'Дом оригинальной парфюмерии', 'A house of original perfume'],
+  fam: ['Hid oilalari', 'Семейства ароматов', 'Scent families'],
+  famText: ['Qaysi hid sizga yaqin? Oilani tanlang, katalogda shu turdagi parfumlar bor.', 'Какие запахи вам ближе? Выберите семейство, в каталоге есть ароматы каждого.', 'Which scents feel like you? Pick a family; the catalogue holds each one.'],
+  try: ['Sinov hajmlari', 'Пробные объёмы', 'Trial sizes'],
+  boutique: ['Toshkentdagi do‘kon', 'Магазин в Ташкенте', 'Our shop in Tashkent'],
+  boutiqueText: ['Parfumlar Yevropa va AQShdan keladi. Toshkent va viloyatlarga yetkazamiz, savollarga Telegramda javob beramiz.', 'Ароматы приходят из Европы и США. Доставляем по Ташкенту и областям, на вопросы отвечаем в Telegram.', 'Perfumes come from Europe and the US. We deliver across Tashkent and the regions and answer questions on Telegram.'],
+  photos: ['Fotosuratlar: Unsplash', 'Фотографии: Unsplash', 'Photographs: Unsplash'],
+};
+export const FAMILIES = [
+  ['fresh', ['Yangi va toza', 'Свежие', 'Fresh'], ['Sitrus, dengiz, choy. Yoz va ish uchun.', 'Цитрус, море, чай. Для лета и работы.', 'Citrus, sea, tea. For summer and work.']],
+  ['wood', ['Yog‘och va oud', 'Древесные и уд', 'Woods and oud'], ['Sandal, vetiver, oud. Chuqur va jiddiy.', 'Сандал, ветивер, уд. Глубокие и серьёзные.', 'Sandalwood, vetiver, oud. Deep and serious.']],
+  ['amber', ['Amber va shirin', 'Амбровые и сладкие', 'Amber and sweet'], ['Vanil, amber, ziravor. Qish va kechqurun uchun.', 'Ваниль, амбра, специи. Для зимы и вечера.', 'Vanilla, amber, spice. For winter evenings.']],
+  ['floral', ['Gulli', 'Цветочные', 'Floral'], ['Atirgul, yasmin, pion. Yumshoq va nafis.', 'Роза, жасмин, пион. Мягкие и нежные.', 'Rose, jasmine, peony. Soft and delicate.']],
+];

@@ -7,7 +7,7 @@
   btn.addEventListener('click', () => menu(!H.classList.contains('open')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && H.classList.contains('open')) { menu(false); btn.focus(); } });
   matchMedia('(min-width:1181px)').addEventListener('change', () => menu(false));
-  const stage = $('.stage');
+  const stage = $('.hero');
   if (stage) new IntersectionObserver(([e]) => top.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-68px 0px 0px' }).observe(stage);
 
   // video: faqat bosilganda YouTube’dan yuklanadi
