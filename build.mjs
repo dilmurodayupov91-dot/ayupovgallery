@@ -5,7 +5,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as C from './content.mjs';
 const { LANGS, LINKS, UI, H3, FAQ } = C;
-const NAV = C.NAV2;
+const NAV = [['katalog', ['Katalog', 'Каталог', 'Catalogue']], ...C.NAV2];
+// katalog: egasining do‘kon bazasidan (sync-catalog.mjs + rasmlar src/cat)
+const RAW = JSON.parse(fs.readFileSync('src/catalog.json', 'utf8'));
+const HASIMG = new Set(fs.readdirSync('src/cat').map((f) => f.replace(/\.webp$/, '')));
+const CAT = { u: RAW.updated, s: Object.fromEntries(Object.entries(RAW.shops).map(([k, v]) => [k, v.items.filter((p) => p.name && p.name.length > 2).map((p) => ({ id: p.id, b: p.brand, n: p.name, c: p.conc, f: p.fam, no: p.notes, i: HASIMG.has(p.id) ? 1 : 0, a: p.avail, o: p.opts.filter((o) => o.t === 'decant').map((o) => [o.ml, o.sum, o.ok ? 1 : 0]) }))])) };
+const BRANDS = [...new Set(Object.values(CAT.s).flat().map((p) => p.b).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const CT = {
+  h1: ['Parfumlar katalogi', 'Каталог ароматов', 'Perfume catalogue'],
+  lead: ['Hajmni tanlang, savatga qo‘shing va buyurtmani bir tugma bilan Telegramga yuboring. Narx va mavjudlik do‘kon bazasidan olingan.', 'Выберите объём, добавьте в корзину и отправьте заказ в Telegram одной кнопкой. Цены и наличие взяты из базы магазина.', 'Pick a size, add it to the basket and send the order to Telegram with one button. Prices and stock come from the shop’s database.'],
+  men: ['Erkaklar uchun', 'Для мужчин', 'For men'], women: ['Ayollar uchun', 'Для женщин', 'For women'],
+  search: ['Parfum yoki brend', 'Аромат или бренд', 'Perfume or brand'], brand: ['Barcha brendlar', 'Все бренды', 'All brands'],
+  more: ['Yana ko‘rsatish', 'Показать ещё', 'Show more'], none: ['Hech narsa topilmadi. Telegramda so‘rang, topib beramiz.', 'Ничего не нашлось. Спросите в Telegram, подберём.', 'Nothing found. Ask us on Telegram and we’ll find it.'],
+  sum: ['so‘m', 'сум', 'UZS'], out: ['Tugagan', 'Нет в наличии', 'Out of stock'], check: ['Mavjudligini aniqlaymiz', 'Наличие уточним', 'We’ll confirm stock'],
+  add: ['Savatga', 'В корзину', 'Add'], added: ['Qo‘shildi', 'Добавлено', 'Added'],
+  cart: ['Savat', 'Корзина', 'Basket'], empty: ['Savat bo‘sh. Katalogdan hajmni tanlang.', 'Корзина пуста. Выберите объём в каталоге.', 'The basket is empty. Pick a size in the catalogue.'],
+  total: ['Jami', 'Итого', 'Total'], deliv: ['Yetkazish narxi manzilga qarab alohida kelishiladi.', 'Стоимость доставки согласуем отдельно, по адресу.', 'Delivery cost is agreed separately, by address.'],
+  name: ['Ismingiz', 'Ваше имя', 'Your name'], phone: ['Telefon', 'Телефон', 'Phone'], city: ['Shahar va manzil', 'Город и адрес', 'City and address'], note: ['Izoh (ixtiyoriy)', 'Комментарий (необязательно)', 'Note (optional)'],
+  send: ['Telegramda yuborish', 'Отправить в Telegram', 'Send in Telegram'], copy: ['Matnni nusxalash', 'Скопировать текст', 'Copy the text'], copied: ['Nusxalandi', 'Скопировано', 'Copied'],
+  how: ['Telegram ochiladi va buyurtma matni tayyor turadi: faqat «Yuborish»ni bosing. Matn chiqmasa, «Matnni nusxalash»ni bosib chatga qo‘ying.', 'Откроется Telegram с готовым текстом заказа: просто нажмите «Отправить». Если текста нет, нажмите «Скопировать текст» и вставьте в чат.', 'Telegram opens with the order text ready: just press Send. If it is empty, use “Copy the text” and paste it into the chat.'],
+  req: ['Ism va telefonni yozing', 'Укажите имя и телефон', 'Enter your name and phone'],
+  order: ['Buyurtma', 'Заказ', 'Order'], remove: ['O‘chirish', 'Удалить', 'Remove'], asof: ['Narxlar holati', 'Цены на', 'Prices as of'],
+  q: ['Savolingizni yozing', 'Напишите вопрос', 'Write your question'], qPh: ['Masalan: Creed Aventus 5 ml bormi?', 'Например: есть Creed Aventus 5 мл?', 'For example: is Creed Aventus 5 ml in stock?'], qHi: ['Assalomu alaykum! Savolim bor:', 'Здравствуйте! У меня вопрос:', 'Hello! I have a question:'],
+};
 const SITE = (process.env.SITE || 'https://dilmurodayupov91-dot.github.io/ayupovgallery').replace(/\/$/, '');
 const OUT = path.resolve('docs');
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -76,7 +98,7 @@ ${opt.noindex ? '' : INTRO(t)}
   <div class="menu" id="menu">
     <nav class="nav" aria-label="${t(UI.pages)}">${nav}</nav>
     <div class="langs">${langs}</div>
-    <a class="btn btn-s" href="${LINKS.catalog}">${t(UI.catalog)}</a>
+    <a class="btn btn-s" href="${LINKS.admin}">${t(UI.order)}</a>
   </div>
 </header>
 <main id="main">
@@ -86,7 +108,7 @@ ${body}
   <div class="wrap foot-top">
     ${MARK('foot-mark')}
     <div><p class="foot-name">Ayupov Gallery</p><p class="foot-lead">${t(H3.lead)}</p></div>
-    <div class="foot-acts"><a class="btn btn-gold" href="${LINKS.catalog}">${t(UI.catalog)}</a><a class="btn btn-ghost" href="${LINKS.admin}">${t(UI.order)}</a></div>
+    <div class="foot-acts"><a class="btn btn-gold" href="${link('katalog')}">${t(UI.catalog)}</a><a class="btn btn-ghost" href="${LINKS.admin}">${t(UI.order)}</a></div>
   </div>
   <div class="wrap foot-grid">
     <nav aria-label="${t(UI.pages)}"><h2>${t(UI.pages)}</h2>${nav}<a href="${link('dilmurod-ayupov')}">${t(['Biz haqimizda', 'О нас', 'About us'])}</a><a href="${link('maxfiylik')}">${t(C.PRIVACY.title)}</a></nav>
@@ -115,7 +137,9 @@ const steps = (t) => `<ol class="steps">${C.SHOP.steps.map(([a, b], i) => `<li><
 const sizes = (t) => `<dl class="ml">${C.SHOP.size.map(([m, n]) => `<div><dt>${m}</dt><dd>${t(n)}</dd></div>`).join('')}</dl>`;
 const deliv = (t) => `<dl class="deliv">${H3.delivRows.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}<div><dt>${t(['Narxi', 'Стоимость', 'Fee'])}</dt><dd class="small">${t(C.SHOP.fee)}</dd></div></dl>`;
 const qa = (t, [q, a], open = false) => `<details class="qa"${open ? ' open' : ''}><summary><span>${t(q)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${t(a)}</p></div></details>`;
-const ask = (t) => `<section class="ask"><div class="wrap ask-in"><div><h2>${t(H3.ask)}</h2><p>${t(H3.askText)}</p></div><a class="btn btn-gold" href="${LINKS.admin}">${t(UI.order)}</a></div></section>`;
+// savol: matn yoziladi, tugma Telegram chatini tayyor matn bilan ochadi
+const askForm = (t) => `<form class="tg-form ask-form" data-hi="${esc(t(CT.qHi))}"><label class="ask-field"><span class="sr">${t(CT.q)}</span><textarea name="q" rows="3" required placeholder="${esc(t(CT.qPh))}"></textarea></label><button class="btn btn-gold" type="submit">${t(CT.send)}</button></form>`;
+const ask = (t) => `<section class="ask"><div class="wrap ask-in"><div><h2>${t(H3.ask)}</h2><p>${t(H3.askText)}</p></div>${askForm(t)}</div></section>`;
 
 /* ---------- Bosh sahifa ---------- */
 page('', (x) => { const { t, link } = x; return `<section class="hero">
@@ -124,7 +148,7 @@ page('', (x) => { const { t, link } = x; return `<section class="hero">
       <p class="eyebrow">Ayupov Gallery · ${t(['Toshkent', 'Ташкент', 'Tashkent'])} · Est. 2019</p>
       <h1>${t(H3.h1)}</h1>
       <p class="hero-lead">${t(H3.lead)}</p>
-      <div class="acts"><a class="btn btn-gold" href="${LINKS.catalog}">${t(UI.catalog)}</a><a class="btn btn-ghost" href="${LINKS.admin}">${t(UI.order)}</a></div>
+      <div class="acts"><a class="btn btn-gold" href="${link('katalog')}">${t(UI.catalog)}</a><a class="btn btn-ghost" href="${LINKS.admin}">${t(UI.order)}</a></div>
     </div>
     <div class="hero-pic">${pimg(x, PHOTOS[0], { eager: 1, big: 1 })}</div>
   </div>
@@ -135,7 +159,7 @@ page('', (x) => { const { t, link } = x; return `<section class="hero">
 </section>
 <section class="brands wrap">
   <h2 class="eyebrow">${t(H3.brands)}</h2>
-  <ul>${C.BRANDS.map((b) => `<li><a href="${LINKS.catalog}">${b}</a></li>`).join('')}</ul>
+  <ul>${C.BRANDS.filter((b) => BRANDS.includes(b)).map((b) => `<li><a href="${link('katalog')}?b=${encodeURIComponent(b)}">${b}</a></li>`).join('')}</ul>
   <p class="note">${t(H3.brandsNote)}</p>
 </section>
 <section class="order wrap">
@@ -153,15 +177,55 @@ page('', (x) => { const { t, link } = x; return `<section class="hero">
 </section>
 ${ask(t)}`; }, { cls: 'home', meta: { title: C.HOME.title, desc: H3.lead }, ld: (l, t, abs) => ({ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: 'Ayupov Gallery', url: abs(l), inLanguage: l }, org] }) });
 
+/* ---------- Katalog ---------- */
+page('katalog', ({ t, lang }) => {
+  const d = new Date(CAT.u).toLocaleDateString({ uz: 'uz-UZ', ru: 'ru-RU', en: 'en-GB' }[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tashkent' });
+  const i18n = Object.fromEntries(Object.entries(CT).map(([k, v]) => [k, t(v)]));
+  return `<section class="head wrap cat-head"><p class="eyebrow">Ayupov Gallery · Ayupov Cosmetics</p><h1>${t(CT.h1)}</h1><p class="lead">${t(CT.lead)}</p></section>
+<section class="wrap cat" data-cat>
+  <div class="cat-tools">
+    <div class="tabs" role="group" aria-label="${t(CT.h1)}"><button type="button" data-shop="gallery" aria-pressed="true">${t(CT.men)}</button><button type="button" data-shop="cosmetics" aria-pressed="false">${t(CT.women)}</button></div>
+    <label class="search"><span class="sr">${t(CT.search)}</span><input type="search" name="q" placeholder="${t(CT.search)}" autocomplete="off"></label>
+    <label class="sel"><span class="sr">${t(CT.brand)}</span><select name="b"><option value="">${t(CT.brand)}</option>${BRANDS.map((b) => `<option>${esc(b)}</option>`).join('')}</select></label>
+  </div>
+  <p class="cat-count" aria-live="polite"></p>
+  <ul class="cards"></ul>
+  <p class="none" hidden>${t(CT.none)}</p>
+  <div class="cat-more"><button type="button" class="btn btn-line more" hidden>${t(CT.more)}</button></div>
+  <p class="note">${t(CT.asof)}: ${d}. ${t(CT.deliv)}</p>
+</section>
+<button type="button" class="cart-btn" aria-controls="cart" aria-expanded="false" hidden><span>${t(CT.cart)}</span><b class="cart-n">0</b></button>
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
+  <div class="cart-in">
+    <div class="cart-top"><h2 id="cart-h">${t(CT.cart)}</h2><button type="button" class="cart-x" aria-label="${t(UI.close)}">✕</button></div>
+    <ul class="cart-list"></ul>
+    <p class="cart-empty">${t(CT.empty)}</p>
+    <form class="cart-form" novalidate>
+      <p class="cart-total"><span>${t(CT.total)}</span><b></b></p>
+      <p class="small">${t(CT.deliv)}</p>
+      <label><span>${t(CT.name)}</span><input name="name" autocomplete="name" required></label>
+      <label><span>${t(CT.phone)}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label><span>${t(CT.city)}</span><input name="city" autocomplete="address-level2"></label>
+      <label><span>${t(CT.note)}</span><textarea name="note" rows="2"></textarea></label>
+      <p class="cart-err" role="alert" hidden>${t(CT.req)}</p>
+      <button class="btn btn-gold" type="submit">${t(CT.send)}</button>
+      <button class="btn btn-line copy" type="button">${t(CT.copy)}</button>
+      <p class="small">${t(CT.how)}</p>
+    </form>
+  </div>
+</div>
+<script type="application/json" id="cat-i18n">${JSON.stringify({ ...i18n, lang })}</script>`;
+}, { meta: { title: CT.h1, desc: CT.lead } });
+
 /* ---------- Buyurtma va yetkazish ---------- */
-page('dokon', (x) => { const { t } = x; return `${head(t, ['Do‘kon', 'Магазин', 'Shop'], NAV[0][1], C.SHOP.lead, `<div class="acts"><a class="btn" href="${LINKS.catalog}">${t(UI.catalog)}</a><a class="btn btn-line" href="${LINKS.admin}">${t(UI.order)}</a></div>`)}
+page('dokon', (x) => { const { t, link } = x; return `${head(t, ['Do‘kon', 'Магазин', 'Shop'], NAV[0][1], C.SHOP.lead, `<div class="acts"><a class="btn" href="${link('katalog')}">${t(UI.catalog)}</a><a class="btn btn-line" href="${LINKS.admin}">${t(UI.order)}</a></div>`)}
 <section class="wrap block"><h2>${t(H3.how)}</h2>${steps(t)}</section>
 <section class="wrap block"><h2>${t(H3.sizes)}</h2>${sizes(t)}</section>
 <section class="store">
   <div class="store-pics">${pimg(x, PHOTOS[3])}${pimg(x, PHOTOS[8])}</div>
   <div class="wrap store-t"><p class="eyebrow">${t(H3.shopTitle)}</p><h2>${t(H3.deliv)}</h2>${deliv(t)}</div>
 </section>
-<section class="wrap block"><h2>${t(C.SHOP.two)}</h2><p class="lead">${t(C.SHOP.twoText)}</p><div class="acts"><a class="btn" href="${LINKS.catalog}">${t(UI.catalog)}</a></div></section>
+<section class="wrap block"><h2>${t(C.SHOP.two)}</h2><p class="lead">${t(C.SHOP.twoText)}</p><div class="acts"><a class="btn" href="${link('katalog')}">${t(UI.catalog)}</a></div></section>
 ${ask(t)}`; }, { meta: { title: NAV[0][1], desc: C.SHOP.desc }, ld: () => ({ '@context': 'https://schema.org', ...org }) });
 
 /* ---------- Savollar ---------- */
@@ -181,6 +245,7 @@ function socials(t) {
   return `<ul class="soc">${C.CONTACT.pages.map(([n, h, k, d]) => `<li><a href="${LINKS[k]}"${k === 'admin' ? '' : ' rel="me"'}><b>${n}</b><span>${h}</span><em>${t(d)}</em>${ARROW}</a></li>`).join('')}</ul>`;
 }
 page('aloqa', ({ t }) => `${head(t, ['Aloqa', 'Контакты', 'Contact'], C.CONTACT.title, C.CONTACT.lead, `<div class="acts"><a class="btn" href="${LINKS.admin}">${t(UI.order)}</a></div>`)}
+<section class="wrap block"><h2>${t(CT.q)}</h2>${askForm(t)}</section>
 <section class="wrap block">${socials(t)}</section>
 <section class="wrap block facts"><h2>${t(['Nima haqida yozish mumkin', 'О чём написать', 'What to write about'])}</h2><dl>${C.CONTACT.topics.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl></section>`, { meta: C.CONTACT });
 
@@ -197,7 +262,8 @@ page('maxfiylik', ({ t, lang }) => `${head(t, ['Maxfiylik', 'Конфиденц�
 page('404', ({ t, link }) => head(t, ['404', '404', '404'], C.NOTFOUND.title, C.NOTFOUND.lead, `<div class="acts"><a class="btn" href="${link()}">${t(UI.home)}</a></div>`), { meta: { title: C.NOTFOUND.title, desc: C.NOTFOUND.lead }, noindex: true, absolute: true, file: '404.html' });
 
 /* ---------- fayllar ---------- */
-fs.cpSync('src', OUT, { recursive: true, filter: (f) => !/fonts(-c)?\.css$/.test(f) && !/share\.jpg$/.test(f) || /share\.jpg$/.test(f) });
+fs.cpSync('src', OUT, { recursive: true, filter: (f) => !/(fonts(-c)?\.css|catalog\.json)$/.test(f) });
+fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(CAT));
 fs.writeFileSync(path.join(OUT, 'site.css'), fs.readFileSync('src/fonts.css', 'utf8').replace(/@font-face\s*\{[^}]*Forum[^}]*\}\s*/g, '') + fs.readFileSync('src/fonts-c.css', 'utf8') + "@font-face{font-family:SlabLogo;font-weight:500;font-display:block;src:url(font/slab-logo.woff2) format('woff2')}\n" + fs.readFileSync('src/site.css', 'utf8'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
